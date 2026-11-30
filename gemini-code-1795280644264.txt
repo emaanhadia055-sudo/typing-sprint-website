@@ -1,0 +1,41 @@
+TypeSprint (SPA — hash/JS view switching)
+│
+├── Global Chrome (Shared across all views)
+│   ├── Sticky Header: Brand Logo ("TypeSprint"), 6 Nav Links, Theme Toggle (Cream / Dark),
+│   │                  "Sprint Now" CTA (desktop/lg), Mobile Hamburger + Drawer
+│   └── Footer: Brand summary + quick-jump links to all 6 views
+│
+├── 1. Home (#view-home) ──────────────────► [Practice] | [Typing Tips]
+│   ├── Hero Card (eyebrow badge, H1, value prop, primary/secondary CTAs)
+│   ├── 4-Stat Quick Banner (Top WPM, Practice Modes, Sprint Timers, Saved Runs)
+│   └── 3-Column Feature Grid (Real-Time Metrics, Local Leaderboard, Guided Techniques)
+│
+├── 2. About (#view-about) ─────────────────► [Practice]
+│   ├── Intro Header (eyebrow, H1, mission summary)
+│   ├── 2-Column Split (Website Background | Core Purpose + Pull Quote)
+│   ├── 4-Card Key Objectives Grid (01–04)
+│   └── Bottom CTA ("Try a Practice Sprint")
+│
+├── 3. Practice (#view-practice) ───────────► [Leaderboard] | [Restart / New Passage]
+│   ├── Header & Controls Bar (Duration: 15s/30s/60s | Mode: Quotes/Common Words/Code)
+│   ├── 4-Card Live Metrics Strip (Time Left, Live WPM, Accuracy, Mistakes)
+│   ├── Main Arena (12-col grid)
+│   │   ├── Left (4 cols): Mochi Bunny Companion Card (animated SVG, mood pill, speech bubble)
+│   │   └── Right (8 cols): Typing Box (status badge, Tab hint, character passage, progress bar)
+│   ├── Action Bar (Restart / New Passage button, mobile keyboard focus button)
+│   └── End-of-Round Results Modal (Mochi outcome banner, WPM/Accuracy/Chars, Save Score form)
+│
+├── 4. Typing Tips (#view-tips)
+│   ├── Intro Header
+│   ├── 2×2 Guidance Cards (Posture, Home Row, Eyes on Screen, Rhythm Over Speed + Pro Tips)
+│   └── FAQ Accordion (4 collapsible questions)
+│
+├── 5. Leaderboard (#view-leaderboard) ───────► [Practice]
+│   ├── Header + Filter Pills (All / 15s / 30s / 60s) + "Clear My Scores" button
+│   ├── Ranked Scores Table (Rank, Typist, Speed WPM, Accuracy, Sprint Mode, Date) + Empty State
+│   └── Reset Confirmation Modal
+│
+└── 6. Contact (#view-contact)
+    ├── Left Info Column (Direct Support, Response Window)
+    └── Right Feedback Form (Name, Email, Category, 1–5 Star Rating, Message + 15-char counter)
+        └── Post-Submit Confirmation Card ("Send Another Message")
