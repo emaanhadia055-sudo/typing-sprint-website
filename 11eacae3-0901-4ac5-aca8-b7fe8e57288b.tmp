@@ -1,0 +1,16 @@
++-----------------------------------------------------------------------------+
+|  [LOCAL HALL OF FAME]                   [ [All] | 15s | 30s | 60s ]         |
+|  Leaderboard                            [ Clear My Scores ]                 |
+|  Scores ranked by WPM in browser.                                           |
++-----------------------------------------------------------------------------+
+
++-----------------------------------------------------------------------------+
+| RANK | TYPIST        | SPEED (WPM) | ACCURACY | SPRINT MODE  | DATE         |
+|------+---------------+-------------+----------+--------------+--------------|
+| [1]  | Elena R.      | 88 WPM      | 99%      | 30s • Quotes | Nov 15, 2026 |
+| [2]  | Liam K.       | 76 WPM      | 97%      | 60s • Words  | Nov 16, 2026 |
+| [3]  | Sora T.       | 69 WPM      | 98%      | 15s • Code   | Nov 17, 2026 |
+| [4]  | Noah M.       | 61 WPM      | 95%      | 30s • Quotes | Nov 18, 2026 |
++-----------------------------------------------------------------------------+
+  (Shows empty-state CTA if a filter has 0 rows; "Clear My Scores" opens a
+   confirmation modal before resetting to defaults.)
