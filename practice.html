@@ -1,0 +1,440 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TypeSprint | Mindful Typing Speed & Accuracy Trainer</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Theme Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: {
+                            50: 'var(--bg-primary)',
+                            100: 'var(--bg-secondary)',
+                            200: 'var(--border-subtle)',
+                            300: 'var(--border-strong)'
+                        },
+                        tealsoft: {
+                            50: 'var(--accent-50)',
+                            100: 'var(--accent-100)',
+                            200: 'var(--accent-200)',
+                            300: 'var(--accent-300)',
+                            400: 'var(--accent-400)',
+                            500: 'var(--accent-500)',
+                            600: 'var(--accent-600)',
+                            700: 'var(--accent-700)',
+                            800: 'var(--accent-800)'
+                        },
+                        charcoal: {
+                            DEFAULT: 'var(--text-primary)',
+                            muted: 'var(--text-muted)',
+                            light: 'var(--text-light)'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    boxShadow: {
+                        'soft': 'var(--shadow-soft)',
+                        'card': 'var(--shadow-card)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-tealsoft-200 selection:text-tealsoft-800" data-page="practice">
+<header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-200 transition-colors">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                
+                <!-- Brand Logo -->
+                <button onclick="navigateTo('home')" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-tealsoft-400 to-tealsoft-600 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
+                        <!-- Custom Keyboard SVG Icon -->
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <rect x="2" y="5" width="20" height="14" rx="3" />
+                            <path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M10 13h.01M14 13h.01M18 13h.01M8 16h8" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="text-left">
+                        <span class="font-display font-extrabold text-xl tracking-tight text-charcoal">Type<span class="text-tealsoft-600">Sprint</span></span>
+                        <span class="hidden sm:block text-[11px] font-medium text-charcoal-muted -mt-1">Calm Typing Trainer</span>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation Links (6 Pages) -->
+                <nav class="hidden md:flex items-center gap-1" aria-label="Primary Navigation">
+                    <button data-nav="home" onclick="navigateTo('home')" class="nav-link px-3 py-2 rounded-xl text-sm font-semibold transition-all">Home</button>
+                    <button data-nav="about" onclick="navigateTo('about')" class="nav-link px-3 py-2 rounded-xl text-sm font-semibold transition-all">About</button>
+                    <button data-nav="practice" onclick="navigateTo('practice')" class="nav-link px-3 py-2 rounded-xl text-sm font-semibold transition-all">Practice</button>
+                    <button data-nav="tips" onclick="navigateTo('tips')" class="nav-link px-3 py-2 rounded-xl text-sm font-semibold transition-all">Typing Tips</button>
+                    <button data-nav="leaderboard" onclick="navigateTo('leaderboard')" class="nav-link px-3 py-2 rounded-xl text-sm font-semibold transition-all">Leaderboard</button>
+                    <button data-nav="contact" onclick="navigateTo('contact')" class="nav-link px-3 py-2 rounded-xl text-sm font-semibold transition-all">Contact</button>
+                </nav>
+
+                <!-- Theme Toggle + Quick Practice CTA + Mobile Hamburger Button -->
+                <div class="flex items-center gap-2 sm:gap-2.5">
+                    <!-- Custom Mode (Dark / Cream) Theme Toggle -->
+                    <button id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Switch color theme" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 border border-cream-200 text-charcoal text-xs sm:text-sm font-semibold transition-all">
+                        <!-- Moon Icon (shown in Cream Mode) -->
+                        <svg id="theme-icon-moon" class="w-4 h-4 text-tealsoft-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                        </svg>
+                        <!-- Sun Icon (shown in Dark Mode) -->
+                        <svg id="theme-icon-sun" class="w-4 h-4 text-amber-400 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="5"/>
+                            <path stroke-linecap="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                        </svg>
+                        <span id="theme-toggle-label" class="hidden sm:inline">Dark Mode</span>
+                    </button>
+
+                    <button onclick="navigateTo('practice')" class="hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-tealsoft-600 hover:bg-tealsoft-700 text-white text-sm font-semibold shadow-sm transition-all">
+                        <span>Sprint Now</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu" class="md:hidden p-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-charcoal transition-colors">
+                        <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream-100 border-b border-cream-200 px-4 pt-2 pb-5 space-y-1.5">
+            <button data-nav="home" onclick="navigateTo('home')" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition-all">Home</button>
+            <button data-nav="about" onclick="navigateTo('about')" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition-all">About</button>
+            <button data-nav="practice" onclick="navigateTo('practice')" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition-all">Practice</button>
+            <button data-nav="tips" onclick="navigateTo('tips')" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition-all">Typing Tips</button>
+            <button data-nav="leaderboard" onclick="navigateTo('leaderboard')" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition-all">Leaderboard</button>
+            <button data-nav="contact" onclick="navigateTo('contact')" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition-all">Contact</button>
+            <div class="pt-2 border-t border-cream-200">
+                <button onclick="toggleTheme()" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-cream-50 border border-cream-200 text-sm font-semibold text-charcoal">
+                    <span>Appearance Theme</span>
+                    <span id="mobile-theme-label" class="text-tealsoft-600 font-bold">Switch to Dark Mode</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         MAIN CONTENT CONTAINER (6 SPA VIEWS)
+    ====================================================================== -->
+    
+<main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+<section id="view-practice" class="page-view active">
+            <!-- Header & Controls Bar -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+                <div>
+                    <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-charcoal">Practice Arena</h1>
+                    <p class="text-sm text-charcoal-muted">Start typing any character below to begin the countdown automatically.</p>
+                </div>
+
+                <!-- Duration & Text Mode Selectors -->
+                <div class="flex flex-wrap items-center gap-3">
+                    <!-- Duration Selector -->
+                    <div class="inline-flex items-center bg-cream-100 p-1 rounded-2xl border border-cream-200" role="group" aria-label="Select sprint duration">
+                        <button data-duration="15" onclick="setDuration(15)" class="duration-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all">15s</button>
+                        <button data-duration="30" onclick="setDuration(30)" class="duration-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all">30s</button>
+                        <button data-duration="60" onclick="setDuration(60)" class="duration-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all">60s</button>
+                    </div>
+
+                    <!-- Mode Selector -->
+                    <div class="inline-flex items-center bg-cream-100 p-1 rounded-2xl border border-cream-200" role="group" aria-label="Select text mode">
+                        <button data-mode="quotes" onclick="setMode('quotes')" class="mode-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all">Quotes</button>
+                        <button data-mode="words" onclick="setMode('words')" class="mode-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all">Common Words</button>
+                        <button data-mode="code" onclick="setMode('code')" class="mode-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all">Code / Tech</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real-Time Metrics Dashboard -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-6">
+                <div class="bg-cream-100 rounded-2xl p-4 sm:p-5 border border-cream-200 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-charcoal-muted">Time Left</p>
+                        <p id="metric-time" class="font-display font-extrabold text-2xl sm:text-3xl text-tealsoft-600 mt-1">30s</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-tealsoft-100 text-tealsoft-600 flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>
+                    </div>
+                </div>
+
+                <div class="bg-cream-100 rounded-2xl p-4 sm:p-5 border border-cream-200 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-charcoal-muted">Live WPM</p>
+                        <p id="metric-wpm" class="font-display font-extrabold text-2xl sm:text-3xl text-charcoal mt-1">0</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-cream-200/80 text-charcoal flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                </div>
+
+                <div class="bg-cream-100 rounded-2xl p-4 sm:p-5 border border-cream-200 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-charcoal-muted">Accuracy</p>
+                        <p id="metric-accuracy" class="font-display font-extrabold text-2xl sm:text-3xl text-tealsoft-600 mt-1">100%</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-tealsoft-100 text-tealsoft-600 flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                </div>
+
+                <div class="bg-cream-100 rounded-2xl p-4 sm:p-5 border border-cream-200 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-charcoal-muted">Mistakes</p>
+                        <p id="metric-mistakes" class="font-display font-extrabold text-2xl sm:text-3xl text-charcoal mt-1">0</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-cream-200/80 text-charcoal flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Huge Mochi Companion + Typing Box Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <!-- Huge Animated Mochi Companion Stage -->
+                <div id="bunny-companion-card" class="lg:col-span-4 bunny-state-idle bg-cream-100 rounded-3xl p-6 sm:p-8 border border-cream-200 shadow-card flex flex-col items-center justify-between text-center transition-colors">
+                    <div class="inline-flex items-center gap-2">
+                        <span class="font-display font-extrabold text-base text-charcoal">Mochi</span>
+                        <span id="bunny-mood-pill" class="px-3 py-0.5 rounded-full bg-tealsoft-100 text-tealsoft-700 text-xs font-bold uppercase tracking-wide">Ready</span>
+                    </div>
+
+                    <!-- Giant Expressive Animated Mochi SVG -->
+                    <div class="my-4 w-48 h-48 sm:w-56 sm:h-56 flex items-center justify-center bg-tealsoft-50 rounded-3xl border border-tealsoft-200 shadow-inner overflow-visible">
+                        <svg id="practice-bunny-svg" class="w-44 h-44 sm:w-52 sm:h-52 overflow-visible" viewBox="0 0 104 104" aria-label="Mochi the Typing Bunny">
+                            <!-- Celebratory Floating Confetti / Sparkles -->
+                            <g class="bunny-confetti">
+                                <circle cx="14" cy="22" r="3.5" fill="#F59E0B"/>
+                                <circle cx="90" cy="20" r="4" fill="#5AB1BB"/>
+                                <path d="M20 44l3.5-3.5 3.5 3.5-3.5 3.5z" fill="#EC4899"/>
+                                <path d="M84 42l3.5-3.5 3.5 3.5-3.5 3.5z" fill="#10B981"/>
+                                <circle cx="52" cy="8" r="3" fill="#F59E0B"/>
+                            </g>
+
+                            <g class="bunny-rig">
+                                <!-- Left Ear -->
+                                <g class="bunny-ear-left">
+                                    <rect x="33" y="10" width="13" height="38" rx="6.5" fill="var(--bunny-fur)" stroke="var(--bunny-stroke)" stroke-width="2.5"/>
+                                    <rect x="36.5" y="15" width="6" height="26" rx="3" fill="var(--bunny-inner-ear)"/>
+                                </g>
+                                <!-- Right Ear -->
+                                <g class="bunny-ear-right">
+                                    <rect x="58" y="10" width="13" height="38" rx="6.5" fill="var(--bunny-fur)" stroke="var(--bunny-stroke)" stroke-width="2.5"/>
+                                    <rect x="61.5" y="15" width="6" height="26" rx="3" fill="var(--bunny-inner-ear)"/>
+                                </g>
+
+                                <!-- Plump Bunny Body -->
+                                <ellipse cx="52" cy="82" rx="20" ry="15" fill="var(--bunny-fur)" stroke="var(--bunny-stroke)" stroke-width="2.5"/>
+
+                                <!-- Paws (Idle / Typing / Sad) -->
+                                <g id="bunny-paws-normal">
+                                    <ellipse cx="37" cy="83" rx="6" ry="4.5" fill="var(--bunny-fur)" stroke="var(--bunny-stroke)" stroke-width="2.2"/>
+                                    <ellipse cx="67" cy="83" rx="6" ry="4.5" fill="var(--bunny-fur)" stroke="var(--bunny-stroke)" stroke-width="2.2"/>
+                                </g>
+                                <!-- Paws Raised (Win Celebration) -->
+                                <g id="bunny-paws-win" class="hidden">
+                                    <ellipse cx="29" cy="69" rx="5.5" ry="7" transform="rotate(-28 29 69)" fill="var(--bunny-fur)" stroke="var(--bunny-stroke)" stroke-width="2.2"/>
+                                    <ellipse cx="75" cy="69" rx="5.5" ry="7" transform="rotate(28 75 69)" fill="var(--bunny-fur)" stroke="var(--bunny-stroke)" stroke-width="2.2"/>
+                                </g>
+
+                                <!-- Bunny Head -->
+                                <ellipse cx="52" cy="57" rx="24" ry="20" fill="var(--bunny-fur)" stroke="var(--bunny-stroke)" stroke-width="2.5"/>
+
+                                <!-- Rosy Cheeks -->
+                                <ellipse cx="36" cy="62" rx="4.2" ry="2.6" fill="var(--bunny-cheek)" opacity="0.75"/>
+                                <ellipse cx="68" cy="62" rx="4.2" ry="2.6" fill="var(--bunny-cheek)" opacity="0.75"/>
+
+                                <!-- Expression 1: Normal / Idle / Typing Eyes -->
+                                <g id="bunny-face-normal">
+                                    <circle cx="42" cy="55" r="3" fill="var(--bunny-stroke)"/>
+                                    <circle cx="43" cy="54" r="1" fill="#FFFFFF"/>
+                                    <circle cx="62" cy="55" r="3" fill="var(--bunny-stroke)"/>
+                                    <circle cx="63" cy="54" r="1" fill="#FFFFFF"/>
+                                    <!-- Cute 'w' mouth -->
+                                    <path d="M48 63 Q50 66 52 63 Q54 66 56 63" fill="none" stroke="var(--bunny-stroke)" stroke-width="2" stroke-linecap="round"/>
+                                </g>
+
+                                <!-- Expression 2: Mistake Wince (> <) -->
+                                <g id="bunny-face-mistake" class="hidden">
+                                    <path d="M39 52 L44 55 L39 58" fill="none" stroke="var(--bunny-stroke)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M65 52 L60 55 L65 58" fill="none" stroke="var(--bunny-stroke)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <ellipse cx="52" cy="64" rx="3" ry="2.5" fill="var(--bunny-inner-ear)" stroke="var(--bunny-stroke)" stroke-width="1.8"/>
+                                </g>
+
+                                <!-- Expression 3: Joyful Win (^ ^) -->
+                                <g id="bunny-face-win" class="hidden">
+                                    <path d="M38 56 Q42 50 46 56" fill="none" stroke="var(--bunny-stroke)" stroke-width="2.5" stroke-linecap="round"/>
+                                    <path d="M58 56 Q62 50 66 56" fill="none" stroke="var(--bunny-stroke)" stroke-width="2.5" stroke-linecap="round"/>
+                                    <path d="M47 62 Q52 69 57 62 Z" fill="var(--bunny-inner-ear)" stroke="var(--bunny-stroke)" stroke-width="1.8" stroke-linejoin="round"/>
+                                </g>
+
+                                <!-- Expression 4: Sad / Fail (Teary Eyes & Frown) -->
+                                <g id="bunny-face-sad" class="hidden">
+                                    <circle cx="42" cy="56" r="2.8" fill="var(--bunny-stroke)"/>
+                                    <circle cx="62" cy="56" r="2.8" fill="var(--bunny-stroke)"/>
+                                    <!-- Sad slanted eyebrows -->
+                                    <path d="M38 51 L45 53" stroke="var(--bunny-stroke)" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M66 51 L59 53" stroke="var(--bunny-stroke)" stroke-width="2" stroke-linecap="round"/>
+                                    <!-- Little teardrop -->
+                                    <path d="M36 60 Q34 64 36 66 Q38 64 36 60 Z" fill="#60A5FA"/>
+                                    <!-- Sad frown -->
+                                    <path d="M48 66 Q52 62 56 66" fill="none" stroke="var(--bunny-stroke)" stroke-width="2" stroke-linecap="round"/>
+                                </g>
+
+                                <!-- Little Pink Nose -->
+                                <polygon points="50,59 54,59 52,61.5" fill="var(--bunny-cheek)"/>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Mochi Speech Bubble -->
+                    <div class="w-full bg-cream-50 rounded-2xl p-3.5 border border-cream-200">
+                        <p id="bunny-speech-text" class="text-sm font-medium text-charcoal leading-snug">
+                            "Ready when you are! Start typing to begin our sprint!"
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Interactive Typing Box -->
+                <div id="typing-arena-card" onclick="focusTypingInput()" class="lg:col-span-8 relative bg-cream-100/90 rounded-3xl p-6 sm:p-10 border-2 border-cream-200 focus-within:border-tealsoft-400 shadow-soft cursor-text flex flex-col justify-between transition-colors">
+                    
+                    <!-- Hidden Input capturing mobile & desktop keystrokes reliably -->
+                    <input id="typing-hidden-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Type the displayed text here" class="opacity-0 absolute inset-0 w-full h-full cursor-text z-10" />
+
+                    <div>
+                        <!-- Focus Status Pill -->
+                        <div class="flex items-center justify-between mb-5">
+                            <span id="typing-status-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tealsoft-100 text-tealsoft-700 text-xs font-semibold">
+                                <span class="w-2 h-2 rounded-full bg-tealsoft-500"></span>
+                                Ready — Start typing to begin
+                            </span>
+                            <span class="text-xs text-charcoal-muted hidden sm:inline">Press <kbd class="px-1.5 py-0.5 bg-cream-200 rounded text-charcoal font-mono text-[11px]">Tab</kbd> for new passage</span>
+                        </div>
+
+                        <!-- Passage Display Container -->
+                        <div id="passage-display" class="font-mono text-lg sm:text-2xl leading-relaxed sm:leading-[1.85] tracking-wide select-none break-words min-h-[180px] sm:min-h-[220px]">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="mt-6 w-full h-2.5 bg-cream-200 rounded-full overflow-hidden">
+                        <div id="typing-progress-bar" class="h-full bg-tealsoft-500 transition-all duration-150" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Controls Below Typing Box -->
+            <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+                <button onclick="resetPractice(true)" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-tealsoft-600 hover:bg-tealsoft-700 text-white font-semibold text-sm shadow-sm transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                    <span>Restart / New Passage</span>
+                </button>
+
+                <button onclick="focusTypingInput()" class="sm:hidden inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-cream-200 text-charcoal font-semibold text-sm">
+                    <span>Tap to Focus Keyboard</span>
+                </button>
+            </div>
+
+            <!-- End-of-Round Results Modal Overlay -->
+            <div id="results-modal" class="hidden fixed inset-0 z-50 bg-charcoal/40 backdrop-blur-sm flex items-center justify-center p-4">
+                <div class="bg-cream-50 rounded-3xl max-w-md w-full p-7 sm:p-8 border border-cream-200 shadow-2xl animate-[fadeInSlide_0.25s_ease-out]">
+                    <div class="flex items-center justify-between mb-4">
+                        <span id="modal-outcome-badge" class="px-3 py-1 rounded-full bg-tealsoft-100 text-tealsoft-700 text-xs font-bold uppercase tracking-wider">Sprint Complete!</span>
+                        <button onclick="closeResultsModal()" aria-label="Close results" class="p-1.5 rounded-xl text-charcoal-muted hover:bg-cream-200">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+
+                    <!-- Modal Bunny Outcome Banner -->
+                    <div id="modal-bunny-banner" class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-tealsoft-50 border border-tealsoft-200 mb-4">
+                        <div id="modal-bunny-icon" class="text-3xl shrink-0">🐰🎉</div>
+                        <div>
+                            <h2 id="modal-outcome-title" class="font-display font-extrabold text-xl text-charcoal">Great Focus!</h2>
+                            <p id="modal-outcome-subtitle" class="text-xs text-charcoal-muted">Mochi is celebrating your awesome typing sprint!</p>
+                        </div>
+                    </div>
+
+                    <!-- Summary Metrics Grid -->
+                    <div class="grid grid-cols-3 gap-3 mb-6">
+                        <div class="bg-tealsoft-50 border border-tealsoft-200 rounded-2xl p-3.5 text-center">
+                            <p class="text-[11px] font-semibold uppercase text-tealsoft-700">WPM</p>
+                            <p id="result-wpm" class="font-display font-extrabold text-2xl text-tealsoft-700 mt-0.5">0</p>
+                        </div>
+                        <div class="bg-cream-100 border border-cream-200 rounded-2xl p-3.5 text-center">
+                            <p class="text-[11px] font-semibold uppercase text-charcoal-muted">Accuracy</p>
+                            <p id="result-accuracy" class="font-display font-extrabold text-2xl text-charcoal mt-0.5">100%</p>
+                        </div>
+                        <div class="bg-cream-100 border border-cream-200 rounded-2xl p-3.5 text-center">
+                            <p class="text-[11px] font-semibold uppercase text-charcoal-muted">Chars</p>
+                            <p id="result-chars" class="font-display font-extrabold text-2xl text-charcoal mt-0.5">0</p>
+                        </div>
+                    </div>
+
+                    <!-- Save to Leaderboard Form -->
+                    <div id="save-score-section" class="bg-cream-100 rounded-2xl p-4 border border-cream-200 mb-5">
+                        <label for="player-name-input" class="block text-xs font-bold uppercase tracking-wider text-charcoal-muted mb-2">Save to Local Leaderboard</label>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input id="player-name-input" type="text" maxlength="20" placeholder="Enter your name..." class="flex-grow px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm text-charcoal focus:outline-none focus:border-tealsoft-500" />
+                            <button id="save-score-btn" onclick="savePracticeScore()" class="px-4 py-2.5 rounded-xl bg-tealsoft-600 hover:bg-tealsoft-700 text-white text-sm font-semibold whitespace-nowrap transition-colors">
+                                Save Score
+                            </button>
+                        </div>
+                        <p id="save-score-feedback" class="hidden text-xs font-semibold text-tealsoft-700 mt-2"></p>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <button onclick="closeResultsModal(); resetPractice(true);" class="flex-1 py-3 rounded-xl bg-tealsoft-600 hover:bg-tealsoft-700 text-white font-semibold text-sm transition-colors">
+                            Practice Again
+                        </button>
+                        <button onclick="closeResultsModal(); navigateTo('leaderboard');" class="flex-1 py-3 rounded-xl bg-cream-200 hover:bg-cream-300 text-charcoal font-semibold text-sm transition-colors">
+                            View Leaderboard
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+</main>
+<footer class="bg-cream-100 border-t border-cream-200 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-tealsoft-500"></span>
+                <span class="font-display font-bold text-sm text-charcoal">TypeSprint</span>
+                <span class="text-xs text-charcoal-muted">— Calm, Focused Typing Mastery</span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-medium text-charcoal-muted">
+                <button onclick="navigateTo('home')" class="hover:text-tealsoft-600 transition-colors">Home</button>
+                <button onclick="navigateTo('about')" class="hover:text-tealsoft-600 transition-colors">About</button>
+                <button onclick="navigateTo('practice')" class="hover:text-tealsoft-600 transition-colors">Practice</button>
+                <button onclick="navigateTo('tips')" class="hover:text-tealsoft-600 transition-colors">Tips</button>
+                <button onclick="navigateTo('leaderboard')" class="hover:text-tealsoft-600 transition-colors">Leaderboard</button>
+                <button onclick="navigateTo('contact')" class="hover:text-tealsoft-600 transition-colors">Contact</button>
+            </div>
+        </div>
+    </footer>
+<script src="script.js"></script>
+</body>
+</html>

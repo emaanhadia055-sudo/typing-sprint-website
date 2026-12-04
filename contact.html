@@ -1,0 +1,291 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TypeSprint | Mindful Typing Speed & Accuracy Trainer</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Theme Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: {
+                            50: 'var(--bg-primary)',
+                            100: 'var(--bg-secondary)',
+                            200: 'var(--border-subtle)',
+                            300: 'var(--border-strong)'
+                        },
+                        tealsoft: {
+                            50: 'var(--accent-50)',
+                            100: 'var(--accent-100)',
+                            200: 'var(--accent-200)',
+                            300: 'var(--accent-300)',
+                            400: 'var(--accent-400)',
+                            500: 'var(--accent-500)',
+                            600: 'var(--accent-600)',
+                            700: 'var(--accent-700)',
+                            800: 'var(--accent-800)'
+                        },
+                        charcoal: {
+                            DEFAULT: 'var(--text-primary)',
+                            muted: 'var(--text-muted)',
+                            light: 'var(--text-light)'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    boxShadow: {
+                        'soft': 'var(--shadow-soft)',
+                        'card': 'var(--shadow-card)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-tealsoft-200 selection:text-tealsoft-800" data-page="contact">
+<header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-200 transition-colors">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                
+                <!-- Brand Logo -->
+                <button onclick="navigateTo('home')" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-tealsoft-400 to-tealsoft-600 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
+                        <!-- Custom Keyboard SVG Icon -->
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <rect x="2" y="5" width="20" height="14" rx="3" />
+                            <path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M10 13h.01M14 13h.01M18 13h.01M8 16h8" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="text-left">
+                        <span class="font-display font-extrabold text-xl tracking-tight text-charcoal">Type<span class="text-tealsoft-600">Sprint</span></span>
+                        <span class="hidden sm:block text-[11px] font-medium text-charcoal-muted -mt-1">Calm Typing Trainer</span>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation Links (6 Pages) -->
+                <nav class="hidden md:flex items-center gap-1" aria-label="Primary Navigation">
+                    <button data-nav="home" onclick="navigateTo('home')" class="nav-link px-3 py-2 rounded-xl text-sm font-semibold transition-all">Home</button>
+                    <button data-nav="about" onclick="navigateTo('about')" class="nav-link px-3 py-2 rounded-xl text-sm font-semibold transition-all">About</button>
+                    <button data-nav="practice" onclick="navigateTo('practice')" class="nav-link px-3 py-2 rounded-xl text-sm font-semibold transition-all">Practice</button>
+                    <button data-nav="tips" onclick="navigateTo('tips')" class="nav-link px-3 py-2 rounded-xl text-sm font-semibold transition-all">Typing Tips</button>
+                    <button data-nav="leaderboard" onclick="navigateTo('leaderboard')" class="nav-link px-3 py-2 rounded-xl text-sm font-semibold transition-all">Leaderboard</button>
+                    <button data-nav="contact" onclick="navigateTo('contact')" class="nav-link px-3 py-2 rounded-xl text-sm font-semibold transition-all">Contact</button>
+                </nav>
+
+                <!-- Theme Toggle + Quick Practice CTA + Mobile Hamburger Button -->
+                <div class="flex items-center gap-2 sm:gap-2.5">
+                    <!-- Custom Mode (Dark / Cream) Theme Toggle -->
+                    <button id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Switch color theme" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 border border-cream-200 text-charcoal text-xs sm:text-sm font-semibold transition-all">
+                        <!-- Moon Icon (shown in Cream Mode) -->
+                        <svg id="theme-icon-moon" class="w-4 h-4 text-tealsoft-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                        </svg>
+                        <!-- Sun Icon (shown in Dark Mode) -->
+                        <svg id="theme-icon-sun" class="w-4 h-4 text-amber-400 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="5"/>
+                            <path stroke-linecap="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                        </svg>
+                        <span id="theme-toggle-label" class="hidden sm:inline">Dark Mode</span>
+                    </button>
+
+                    <button onclick="navigateTo('practice')" class="hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-tealsoft-600 hover:bg-tealsoft-700 text-white text-sm font-semibold shadow-sm transition-all">
+                        <span>Sprint Now</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu" class="md:hidden p-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-charcoal transition-colors">
+                        <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream-100 border-b border-cream-200 px-4 pt-2 pb-5 space-y-1.5">
+            <button data-nav="home" onclick="navigateTo('home')" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition-all">Home</button>
+            <button data-nav="about" onclick="navigateTo('about')" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition-all">About</button>
+            <button data-nav="practice" onclick="navigateTo('practice')" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition-all">Practice</button>
+            <button data-nav="tips" onclick="navigateTo('tips')" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition-all">Typing Tips</button>
+            <button data-nav="leaderboard" onclick="navigateTo('leaderboard')" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition-all">Leaderboard</button>
+            <button data-nav="contact" onclick="navigateTo('contact')" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition-all">Contact</button>
+            <div class="pt-2 border-t border-cream-200">
+                <button onclick="toggleTheme()" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-cream-50 border border-cream-200 text-sm font-semibold text-charcoal">
+                    <span>Appearance Theme</span>
+                    <span id="mobile-theme-label" class="text-tealsoft-600 font-bold">Switch to Dark Mode</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         MAIN CONTENT CONTAINER (6 SPA VIEWS)
+    ====================================================================== -->
+    
+<main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+<section id="view-contact" class="page-view active">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Left Info Column -->
+                <div class="lg:col-span-5">
+                    <span class="inline-block px-3 py-1 rounded-full bg-tealsoft-100 text-tealsoft-700 text-xs font-semibold uppercase tracking-wider mb-3">We Value Your Input</span>
+                    <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-charcoal mb-4">Contact & Feedback</h1>
+                    <p class="text-sm sm:text-base text-charcoal-muted leading-relaxed mb-6">
+                        Have an idea for a new practice text category, spotted a visual quirk, or want to share how TypeSprint helped your typing speed? Send us a note below.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="bg-cream-100 rounded-2xl p-5 border border-cream-200 flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-tealsoft-100 text-tealsoft-600 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-sm text-charcoal">Direct Support</h3>
+                                <p class="text-xs text-charcoal-muted mt-0.5">hello@typesprint.app</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-cream-100 rounded-2xl p-5 border border-cream-200 flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-tealsoft-100 text-tealsoft-600 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-sm text-charcoal">Response Window</h3>
+                                <p class="text-xs text-charcoal-muted mt-0.5">Typically within 24–48 hours</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Form Column -->
+                <div class="lg:col-span-7 bg-cream-100 rounded-3xl p-6 sm:p-9 border border-cream-200 shadow-soft">
+                    
+                    <!-- Validated Contact Form -->
+                    <form id="contact-form" novalidate onsubmit="handleContactSubmit(event)" class="space-y-5">
+                        
+                        <!-- Name & Email Row -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="contact-name" class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-2">Your Name *</label>
+                                <input id="contact-name" type="text" placeholder="e.g., Maya Lin" class="w-full px-4 py-3 rounded-xl bg-cream-50 border border-cream-300 text-sm text-charcoal focus:outline-none focus:border-tealsoft-500 transition-colors" />
+                                <p id="error-name" class="hidden text-xs font-medium text-red-600 mt-1.5"></p>
+                            </div>
+
+                            <div>
+                                <label for="contact-email" class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-2">Email Address *</label>
+                                <input id="contact-email" type="email" placeholder="maya@example.com" class="w-full px-4 py-3 rounded-xl bg-cream-50 border border-cream-300 text-sm text-charcoal focus:outline-none focus:border-tealsoft-500 transition-colors" />
+                                <p id="error-email" class="hidden text-xs font-medium text-red-600 mt-1.5"></p>
+                            </div>
+                        </div>
+
+                        <!-- Category & Star Rating Row -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="contact-category" class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-2">Category / Subject *</label>
+                                <select id="contact-category" class="w-full px-4 py-3 rounded-xl bg-cream-50 border border-cream-300 text-sm text-charcoal focus:outline-none focus:border-tealsoft-500 transition-colors">
+                                    <option value="">Select a topic...</option>
+                                    <option value="General Feedback">General Feedback</option>
+                                    <option value="Feature Request">Feature Request</option>
+                                    <option value="Bug Report">Bug Report</option>
+                                </select>
+                                <p id="error-category" class="hidden text-xs font-medium text-red-600 mt-1.5"></p>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-2">Experience Rating *</label>
+                                <div id="star-rating-group" class="flex items-center gap-1.5 bg-cream-50 px-3.5 py-2 rounded-xl border border-cream-300">
+                                    <button type="button" data-star="1" onclick="setRating(1)" aria-label="1 Star" class="star-btn p-1 text-cream-300 hover:scale-110 transition-transform">
+                                        <svg class="w-6 h-6 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                    </button>
+                                    <button type="button" data-star="2" onclick="setRating(2)" aria-label="2 Stars" class="star-btn p-1 text-cream-300 hover:scale-110 transition-transform">
+                                        <svg class="w-6 h-6 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                    </button>
+                                    <button type="button" data-star="3" onclick="setRating(3)" aria-label="3 Stars" class="star-btn p-1 text-cream-300 hover:scale-110 transition-transform">
+                                        <svg class="w-6 h-6 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                    </button>
+                                    <button type="button" data-star="4" onclick="setRating(4)" aria-label="4 Stars" class="star-btn p-1 text-cream-300 hover:scale-110 transition-transform">
+                                        <svg class="w-6 h-6 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                    </button>
+                                    <button type="button" data-star="5" onclick="setRating(5)" aria-label="5 Stars" class="star-btn p-1 text-cream-300 hover:scale-110 transition-transform">
+                                        <svg class="w-6 h-6 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                    </button>
+                                    <span id="rating-label" class="ml-auto text-xs font-medium text-charcoal-muted">Select</span>
+                                </div>
+                                <p id="error-rating" class="hidden text-xs font-medium text-red-600 mt-1.5"></p>
+                            </div>
+                        </div>
+
+                        <!-- Message Field -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <label for="contact-message" class="block text-xs font-bold uppercase tracking-wider text-charcoal">Message *</label>
+                                <span id="message-char-count" class="text-xs text-charcoal-muted">0 / 15 min chars</span>
+                            </div>
+                            <textarea id="contact-message" rows="4" oninput="updateCharCounter()" placeholder="Share your thoughts, suggestions, or bug details..." class="w-full px-4 py-3 rounded-xl bg-cream-50 border border-cream-300 text-sm text-charcoal focus:outline-none focus:border-tealsoft-500 transition-colors"></textarea>
+                            <p id="error-message" class="hidden text-xs font-medium text-red-600 mt-1.5"></p>
+                        </div>
+
+                        <button type="submit" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-tealsoft-600 hover:bg-tealsoft-700 text-white font-semibold text-sm shadow-sm transition-all">
+                            Send Feedback
+                        </button>
+                    </form>
+
+                    <!-- Polished Success Confirmation State -->
+                    <div id="contact-success-state" class="hidden py-8 text-center animate-[fadeInSlide_0.3s_ease-out]">
+                        <div class="w-16 h-16 rounded-full bg-tealsoft-100 text-tealsoft-600 flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </div>
+                        <h3 class="font-display font-extrabold text-2xl text-charcoal mb-2">Thank You for Your Feedback!</h3>
+                        <p id="contact-success-summary" class="text-sm text-charcoal-muted max-w-md mx-auto mb-6 leading-relaxed">
+                            Your message has been received. We appreciate you helping make TypeSprint better.
+                        </p>
+                        <button onclick="resetContactForm()" class="px-6 py-2.5 rounded-xl bg-tealsoft-600 hover:bg-tealsoft-700 text-white text-sm font-semibold transition-colors">
+                            Send Another Message
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+</main>
+<footer class="bg-cream-100 border-t border-cream-200 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-tealsoft-500"></span>
+                <span class="font-display font-bold text-sm text-charcoal">TypeSprint</span>
+                <span class="text-xs text-charcoal-muted">— Calm, Focused Typing Mastery</span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-medium text-charcoal-muted">
+                <button onclick="navigateTo('home')" class="hover:text-tealsoft-600 transition-colors">Home</button>
+                <button onclick="navigateTo('about')" class="hover:text-tealsoft-600 transition-colors">About</button>
+                <button onclick="navigateTo('practice')" class="hover:text-tealsoft-600 transition-colors">Practice</button>
+                <button onclick="navigateTo('tips')" class="hover:text-tealsoft-600 transition-colors">Tips</button>
+                <button onclick="navigateTo('leaderboard')" class="hover:text-tealsoft-600 transition-colors">Leaderboard</button>
+                <button onclick="navigateTo('contact')" class="hover:text-tealsoft-600 transition-colors">Contact</button>
+            </div>
+        </div>
+    </footer>
+<script src="script.js"></script>
+</body>
+</html>
