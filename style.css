@@ -1,0 +1,220 @@
+
+        /* Theme CSS Variables: Default Pastel Cream & Teal vs. Custom Dark Slate-Teal */
+        :root {
+            --bg-primary: #FDFBF7;
+            --bg-secondary: #F7F4EA;
+            --border-subtle: #EDE8D8;
+            --border-strong: #DFD8C2;
+            --accent-50: #F0F9FA;
+            --accent-100: #DCF1F4;
+            --accent-200: #BCE3E8;
+            --accent-300: #8FD0D8;
+            --accent-400: #5AB1BB;
+            --accent-500: #4297A2;
+            --accent-600: #2E6F78;
+            --accent-700: #23565E;
+            --accent-800: #1B4349;
+            --text-primary: #2C3E40;
+            --text-muted: #5A6E70;
+            --text-light: #849799;
+            --shadow-soft: 0 10px 30px -10px rgba(46, 111, 120, 0.08);
+            --shadow-card: 0 4px 20px -2px rgba(44, 62, 64, 0.05);
+            --caret-border: #2E6F78;
+            --caret-bg-hi: rgba(90, 177, 187, 0.22);
+            --caret-bg-lo: rgba(90, 177, 187, 0.08);
+            --char-correct: #2E6F78;
+            --char-incorrect: #D9534F;
+            --char-incorrect-bg: rgba(217, 83, 79, 0.14);
+            --bunny-fur: #FFFFFF;
+            --bunny-stroke: #2E6F78;
+            --bunny-inner-ear: #FADADD;
+            --bunny-cheek: #F8B4B4;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #11191B;
+            --bg-secondary: #182326;
+            --border-subtle: #223135;
+            --border-strong: #2E4247;
+            --accent-50: #16292D;
+            --accent-100: #1D383D;
+            --accent-200: #264A51;
+            --accent-300: #3A7680;
+            --accent-400: #5AB1BB;
+            --accent-500: #6BC5CF;
+            --accent-600: #4AA6B1;
+            --accent-700: #8AD7E0;
+            --accent-800: #B5E8EE;
+            --text-primary: #E6F0F0;
+            --text-muted: #9BB0B3;
+            --text-light: #6F868A;
+            --shadow-soft: 0 12px 32px -10px rgba(0, 0, 0, 0.45);
+            --shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.3);
+            --caret-border: #6BC5CF;
+            --caret-bg-hi: rgba(107, 197, 207, 0.26);
+            --caret-bg-lo: rgba(107, 197, 207, 0.08);
+            --char-correct: #6BC5CF;
+            --char-incorrect: #FF7B7B;
+            --char-incorrect-bg: rgba(255, 107, 107, 0.18);
+            --bunny-fur: #E6F0F0;
+            --bunny-stroke: #6BC5CF;
+            --bunny-inner-ear: #E899A4;
+            --bunny-cheek: #E58C97;
+        }
+
+        /* Custom styling for typing caret, smooth animations, and scrollbars */
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        /* Active Typing Caret Animation */
+        @keyframes blinkCaret {
+            0%, 100% { border-color: var(--caret-border); background-color: var(--caret-bg-hi); }
+            50% { border-color: transparent; background-color: var(--caret-bg-lo); }
+        }
+
+        .char-current {
+            border-bottom: 3px solid var(--caret-border);
+            border-radius: 3px;
+            animation: blinkCaret 1s infinite;
+            color: var(--text-primary);
+        }
+
+        .char-correct {
+            color: var(--char-correct);
+        }
+
+        .char-incorrect {
+            color: var(--char-incorrect);
+            background-color: var(--char-incorrect-bg);
+            text-decoration: underline;
+            text-decoration-thickness: 2px;
+            border-radius: 3px;
+        }
+
+        .char-pending {
+            color: var(--text-light);
+        }
+
+        /* Bunny Companion Animations */
+        @keyframes bunnyIdle {
+            0%, 100% { transform: translateY(0) scaleY(1); }
+            50% { transform: translateY(-3px) scaleY(1.02); }
+        }
+        @keyframes bunnyBounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            40% { transform: translateY(-9px) scale(1.04, 0.97); }
+        }
+        @keyframes bunnyCelebrate {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+            25% { transform: translateY(-16px) rotate(-5deg) scale(1.06); }
+            50% { transform: translateY(-4px) rotate(0deg) scale(0.98); }
+            75% { transform: translateY(-14px) rotate(5deg) scale(1.06); }
+        }
+        @keyframes bunnySad {
+            0%, 100% { transform: translateY(4px) scaleY(0.95); }
+            50% { transform: translateY(7px) scaleY(0.92); }
+        }
+        @keyframes bunnyWince {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px) rotate(-3deg); }
+            75% { transform: translateX(5px) rotate(3deg); }
+        }
+        @keyframes earTwitch {
+            0%, 88%, 100% { transform: rotate(0deg); }
+            92% { transform: rotate(-10deg); }
+            96% { transform: rotate(4deg); }
+        }
+        @keyframes sparkleFloat {
+            0%, 100% { opacity: 0.25; transform: scale(0.8) translateY(0); }
+            50% { opacity: 1; transform: scale(1.15) translateY(-6px); }
+        }
+
+        .bunny-state-idle .bunny-rig { animation: bunnyIdle 2.8s ease-in-out infinite; }
+        .bunny-state-idle .bunny-ear-right { transform-origin: 62px 46px; animation: earTwitch 4.5s ease-in-out infinite; }
+        .bunny-state-typing .bunny-rig { animation: bunnyBounce 0.42s ease-out infinite; }
+        .bunny-state-mistake .bunny-rig { animation: bunnyWince 0.35s ease-in-out 2; }
+        .bunny-state-win .bunny-rig { animation: bunnyCelebrate 0.85s ease-in-out infinite; }
+        .bunny-state-sad .bunny-rig { animation: bunnySad 2.6s ease-in-out infinite; }
+
+        .bunny-ear-left, .bunny-ear-right {
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .bunny-state-sad .bunny-ear-left,
+        .bunny-state-mistake .bunny-ear-left {
+            transform-origin: 42px 46px;
+            transform: rotate(-34deg) translateY(5px);
+        }
+        .bunny-state-sad .bunny-ear-right,
+        .bunny-state-mistake .bunny-ear-right {
+            transform-origin: 62px 46px;
+            transform: rotate(34deg) translateY(5px);
+        }
+        .bunny-state-win .bunny-ear-left {
+            transform-origin: 42px 46px;
+            transform: rotate(-8deg) translateY(-2px);
+        }
+        .bunny-state-win .bunny-ear-right {
+            transform-origin: 62px 46px;
+            transform: rotate(8deg) translateY(-2px);
+        }
+
+        .bunny-confetti { display: none; }
+        .bunny-state-win .bunny-confetti {
+            display: block;
+            animation: sparkleFloat 1.2s ease-in-out infinite;
+        }
+
+        /* Smooth Page Fade Transition */
+        .page-view {
+            display: none;
+            animation: fadeInSlide 0.3s ease-out forwards;
+        }
+
+        .page-view.active {
+            display: block;
+        }
+
+        @keyframes fadeInSlide {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Accordion transition */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.32s cubic-bezier(0.4, 0, 0.2, 1), padding 0.32s ease;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 260px;
+        }
+        .faq-item.open .faq-chevron {
+            transform: rotate(180deg);
+        }
+
+        /* Subtle Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-200);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-400);
+        }
+    
